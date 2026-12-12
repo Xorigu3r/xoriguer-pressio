@@ -1,6 +1,6 @@
 // XoriguerPressió · funcionament sense connexió
 // Quan canviïs l'app, puja el número de versió perquè els mòbils agafin la nova.
-const VERSION = "xoriguerpressio-v8-idiomes";
+const VERSION = "xoriguerpressio-v9-csp";
 const APP = [
   "./", "index.html", "manifest.json", "css/app.css", "marca/marca.css", "marca/Montserrat-ExtraBold.ttf", "js/i18n.js", "js/traduccions.js", "js/rules.js", "js/app.js",
   "vendor/fonts/pjs-400.woff2", "vendor/fonts/pjs-600.woff2", "vendor/fonts/pjs-700.woff2", "vendor/fonts/pjs-800.woff2",
@@ -21,7 +21,8 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+  // només el que és d'aquesta app: ni altres orígens, ni altres apps del domini, ni /versions/
+  if (url.origin !== location.origin || !url.href.startsWith(self.registration.scope) || url.pathname.includes("/versions/")) return;
 
   // Pàgina i codi propi: primer internet (per rebre actualitzacions), si no, la còpia guardada
   if (req.mode === "navigate" || /\.(html|js|css|json)$/.test(url.pathname) || url.pathname.endsWith("/")) {

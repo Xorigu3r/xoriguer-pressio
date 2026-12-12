@@ -27,7 +27,7 @@ function posaIdioma(pref) {
 posaIdioma(lsGet(KEY_IDIOMA) || "");
 // Data per mostrar segons l'idioma ('AAAA-MM-DD' -> dd/mm/aaaa o dd/mm si curt)
 function dataLoc(isoD, curt) {
-  const m = String(isoD).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return String(isoD);
+  const m = String(isoD).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return esc(isoD);   // ve de còpies importades: pot dur HTML
   const o = curt ? { day: "2-digit", month: "2-digit" } : { day: "2-digit", month: "2-digit", year: "numeric" };
   return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LOCALE[I18N.llengua], o);
 }
@@ -111,8 +111,8 @@ function formHTML(p, m) {
   const sel = S.usuaris.length > 1
     ? `<div><label class="f" for="${p}u">${t("Usuari")}</label><select id="${p}u">${S.usuaris.map(u => `<option ${u === m.usuari ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></div>` : "";
   return `
-  <div class="dh"><div><label class="f" for="${p}d">${t("Data")}</label><input id="${p}d" type="date" value="${m.data}"></div>
-  <div><label class="f" for="${p}h">${t("Hora")}</label><input id="${p}h" type="time" value="${m.hora}"></div>
+  <div class="dh"><div><label class="f" for="${p}d">${t("Data")}</label><input id="${p}d" type="date" value="${esc(m.data)}"></div>
+  <div><label class="f" for="${p}h">${t("Hora")}</label><input id="${p}h" type="time" value="${esc(m.hora)}"></div>
   <button class="btn sec small" id="${p}ara" type="button">${t("Ara")}</button></div>
   <div class="grid3" style="margin-top:8px">
     <div><label class="f" for="${p}s">${t("SYS (alta)")}</label><input class="big" id="${p}s" inputmode="numeric" maxlength="3" value="${m.sys}" placeholder="120"></div>
@@ -166,8 +166,8 @@ function vMesures() {
   const ord = [...ms].reverse(), mostra = ord.slice(0, ui.limit);
   const files = mostra.map(m => {
     const c = R.classificar(m.sys, m.dia);
-    return `<button class="item" data-id="${m.id}">
-      <div class="d"><b>${dataLoc(m.data, true)}</b>${m.hora}</div>
+    return `<button class="item" data-id="${esc(m.id)}">
+      <div class="d"><b>${dataLoc(m.data, true)}</b>${esc(m.hora)}</div>
       <div class="v">${m.sys}/${m.dia}</div>
       <div class="p ${R.polsAvis(m.pols) ? "w" : ""}">♥ ${m.pols}</div>
       <div style="margin-left:auto;text-align:right">${chipClasse(c)}${R.alLlindar(m.sys, m.dia) ? '<span class="lim" style="display:block;margin:4px 0 0;width:max-content;margin-left:auto">≥135/85</span>' : ""}${ui.tots ? `<span class="who">${esc(m.usuari)}</span>` : ""}</div>
@@ -361,7 +361,7 @@ function vDades() {
     <div id="xoriguer-actualitza" data-classe="btn sec"></div></div>
     <p class="sub" style="margin:10px 0 0">${t("El .json és el mateix format que el programa d'escriptori ({fitxer}): pots passar dades en tots dos sentits. El .csv s'obre amb Excel i el programa d'escriptori també el pot importar.", { fitxer: "Documents\\XoriguerPressio\\dades.json" })}</p></section>
   <section class="card"><h2>${t("Còpies automàtiques")} <small>${cp.length}</small></h2>
-    ${cp.length ? cp.map(c => `<div class="urow"><span>${esc(nomCopia(c))}</span><button class="btn sec small" data-rest="${c}">${t("Restaurar")}</button></div>`).join("") : `<p class="sub" style="margin:0">${t("Encara no n'hi ha. Es fa una còpia cada dia que desis dades (en queden 14).")}</p>`}
+    ${cp.length ? cp.map(c => `<div class="urow"><span>${esc(nomCopia(c))}</span><button class="btn sec small" data-rest="${esc(c)}">${t("Restaurar")}</button></div>`).join("") : `<p class="sub" style="margin:0">${t("Encara no n'hi ha. Es fa una còpia cada dia que desis dades (en queden 14).")}</p>`}
     <p class="sub" style="margin:10px 0 0">${t("Aquestes còpies viuen al mateix telèfon: no et protegeixen si el perds o s'esborren les dades del navegador. Desa de tant en tant una còpia .json fora.")}</p></section>
   <section class="card"><h2>${t("Idioma")}</h2><select id="selIdioma" aria-label="${t("Idioma")}">${IDIOMES.map(([c, n]) => `<option value="${c}" ${(lsGet(KEY_IDIOMA) || "") === c ? "selected" : ""}>${c ? n : t(n)}</option>`).join("")}</select></section>`;
 }
@@ -426,7 +426,7 @@ function demanaPeriode() {
   if (!ms.length) return toast(t("No hi ha mesures per a l'informe."));
   const ult = ms[ms.length - 1].data, prim = ms[0].data;
   modal(`<h3>${t("Informe PDF")}</h3><div class="seg" id="iSeg"><button data-d="7">${t("7 dies")}</button><button data-d="30" class="on">${t("30 dies")}</button><button data-d="0">${t("Tot")}</button><button data-d="-1">${t("Dates")}</button></div>
-    <div class="grid hidden" id="iDates"><div><label class="f">${t("Des de")}</label><input type="date" id="iDe" value="${prim}"></div><div><label class="f">${t("Fins a")}</label><input type="date" id="iFi" value="${ult}"></div></div>
+    <div class="grid hidden" id="iDates"><div><label class="f">${t("Des de")}</label><input type="date" id="iDe" value="${esc(prim)}"></div><div><label class="f">${t("Fins a")}</label><input type="date" id="iFi" value="${esc(ult)}"></div></div>
     <p class="sub">${t("A la pantalla següent tria <b>Compartir / Imprimir → Desar com a PDF</b>.")}</p>
     <div class="acts"><button class="btn" id="iOk">${t("Crear informe")}</button><button class="btn sec" id="iNo">${t("Cancel·lar")}</button></div><div class="err" id="iErr"></div>`);
   let sel = 30;
@@ -445,7 +445,7 @@ function imprimeix(ms, etiqueta) {
   const mit = R.mitjanes(ms), v = R.veredicte(mit), nom = ui.tots ? "" : S.usuari_actual;
   const f = (k, n) => { const x = mit[k]; return `<tr><td style="text-align:left">${esc(n)}</td>${x ? `<td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td>` : "<td>-</td><td>-</td><td>-</td><td>0</td>"}</tr>`; };
   const filesT = [...ms].reverse().map(m => { const c = R.classificar(m.sys, m.dia);
-    return `<tr><td>${dataLoc(m.data)}</td><td>${m.hora}</td>${ui.tots ? `<td>${esc(m.usuari)}</td>` : ""}<td>${m.sys}</td><td>${m.dia}</td><td${R.polsAvis(m.pols) ? ' style="background:#FFEB9C"' : ""}>${m.pols}</td><td style="background:${R.COLOR[c]}">${esc(t(c))}</td><td>${R.alLlindar(m.sys, m.dia) ? t("SÍ") : t("NO")}</td><td style="text-align:left">${esc(m.notes)}</td></tr>`; }).join("");
+    return `<tr><td>${dataLoc(m.data)}</td><td>${esc(m.hora)}</td>${ui.tots ? `<td>${esc(m.usuari)}</td>` : ""}<td>${m.sys}</td><td>${m.dia}</td><td${R.polsAvis(m.pols) ? ' style="background:#FFEB9C"' : ""}>${m.pols}</td><td style="background:${R.COLOR[c]}">${esc(t(c))}</td><td>${R.alLlindar(m.sys, m.dia) ? t("SÍ") : t("NO")}</td><td style="text-align:left">${esc(m.notes)}</td></tr>`; }).join("");
   const dates = ms.map(m => m.data).sort();
   $("#report").innerHTML = `<div class="head"><img src="icons/logo-informe.png" alt=""><div><h1>${t("Control de pressió arterial")}${nom ? " — " + esc(nom) : ""}</h1>
     <div class="muted">${esc(etiqueta)} · ${t("Mesures del {de} al {fi}", { de: dataLoc(dates[0]), fi: dataLoc(dates[dates.length - 1]) })} · ${t("{n} mesures", { n: ms.length })} · ${t("Generat el {data} amb XoriguerPressió", { data: dataLoc(avui()) })}</div></div></div>
