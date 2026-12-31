@@ -1,0 +1,114 @@
+/* Estil «Blanc» — GENERAT per Xoriguer-Eines/comu/tema-blanc/genera.py. No l'editis: torna'l a generar. */
+:where(html[data-tema="blanc"]):root { --bg: #f3f1ec; --card: #fff; --txt: #F4F6F6; --muted: #AAB4B8; --line: #14181A; --soft: #f0ede6; --brand: #F4F6F6; --cream: #14181A; --orange: #0E7C4F; --orange-d: #0E7C4F; --sys: #C0392B; --dia: #2D72B2; --pols: #C2CACD; --ok: #1C7E45; --warn: #8F6B00; --bad: #C62828; }
+:where(html[data-tema="blanc"]):root { --bg: #FFFFFF; --card: #FFFFFF; --txt: #14181A; --muted: #566063; --line: #D3DADC; --soft: #EDF1F1; --sys: #D52915; --dia: #2272B7; --pols: #566063; --orange-d: #0E7C4F; }
+:where(html[data-tema="blanc"]), :where(html[data-tema="blanc"]) body { background: var(--bg); color: var(--txt); }
+:where(html[data-tema="blanc"]) button, :where(html[data-tema="blanc"]) input, :where(html[data-tema="blanc"]) select, :where(html[data-tema="blanc"]) textarea { color: inherit; }
+:where(html[data-tema="blanc"]) button { border: 0; background: none; }
+:where(html[data-tema="blanc"]) .muted { color: var(--muted); }
+:where(html[data-tema="blanc"]) .brand { background: var(--brand); border-bottom: 3px solid var(--orange); }
+:where(html[data-tema="blanc"]) .brand .word { color: var(--cream); }
+:where(html[data-tema="blanc"]) .brand .word span { color: var(--orange); }
+:where(html[data-tema="blanc"]) .chip { background: var(--card); border: 1px solid var(--line); }
+:where(html[data-tema="blanc"]) .chip.on { background: var(--brand); color: var(--cream); border-color: var(--brand); }
+:where(html[data-tema="blanc"]) .chip.on { background: var(--orange); color: #FFFFFF; border-color: var(--orange); }
+:where(html[data-tema="blanc"]) .card { background: var(--card); border: 1px solid var(--line); }
+:where(html[data-tema="blanc"]) .card h2 small { color: var(--muted); }
+:where(html[data-tema="blanc"]) .sub { color: var(--muted); }
+:where(html[data-tema="blanc"]) label.f { color: var(--muted); }
+:where(html[data-tema="blanc"]) input, :where(html[data-tema="blanc"]) select, :where(html[data-tema="blanc"]) textarea { border: 1.5px solid var(--line); background: var(--bg); }
+:where(html[data-tema="blanc"]) input:focus, :where(html[data-tema="blanc"]) select:focus, :where(html[data-tema="blanc"]) textarea:focus { outline: none; border-color: var(--orange); }
+:where(html[data-tema="blanc"]) .btn { background: var(--brand); color: var(--cream); }
+:where(html[data-tema="blanc"]) .btn { background: var(--orange); color: #FFFFFF; }
+:where(html[data-tema="blanc"]) .btn.sec { background: var(--soft); color: var(--txt); }
+:where(html[data-tema="blanc"]) .btn.red { background: var(--bad); color: #fff; }
+:where(html[data-tema="blanc"]) .preview { background: var(--soft); color: #FFFFFF; }
+:where(html[data-tema="blanc"]) .err { color: var(--bad); }
+:where(html[data-tema="blanc"]) .mit th { color: var(--muted); }
+:where(html[data-tema="blanc"]) .mit td { border-top: 1px solid var(--line); }
+:where(html[data-tema="blanc"]) .mit td.n { color: var(--muted); }
+:where(html[data-tema="blanc"]) .verd { color: #FFFFFF; }
+:where(html[data-tema="blanc"]) .item { border-top: 1px solid var(--line); }
+:where(html[data-tema="blanc"]) .item:first-child { border-top: 0; }
+:where(html[data-tema="blanc"]) .item .d { color: var(--muted); }
+:where(html[data-tema="blanc"]) .item .d b { color: var(--txt); }
+:where(html[data-tema="blanc"]) .item .p { color: var(--muted); }
+:where(html[data-tema="blanc"]) .item .p.w { background: #FFEB9C; color: #222; }
+:where(html[data-tema="blanc"]) .tag { color: #FFFFFF; }
+:where(html[data-tema="blanc"]) .lim { background: var(--brand); color: var(--cream); }
+:where(html[data-tema="blanc"]) .who { color: var(--muted); }
+:where(html[data-tema="blanc"]) .empty { color: var(--muted); }
+:where(html[data-tema="blanc"]) .seg { background: var(--soft); }
+:where(html[data-tema="blanc"]) .seg button { color: var(--muted); }
+:where(html[data-tema="blanc"]) .seg button.on { background: var(--card); color: var(--txt); box-shadow: 0 1px 3px rgba(20, 24, 26, 0.021); }
+:where(html[data-tema="blanc"]) .chart .gl { stroke: var(--line); }
+:where(html[data-tema="blanc"]) .chart .tx { fill: var(--muted); }
+:where(html[data-tema="blanc"]) dd { color: var(--muted); }
+:where(html[data-tema="blanc"]) ul.pl { color: var(--muted); }
+:where(html[data-tema="blanc"]) .cls { border-top: 1px solid var(--line); }
+:where(html[data-tema="blanc"]) .cls:first-of-type { border-top: 0; }
+:where(html[data-tema="blanc"]) .cls b { color: #FFFFFF; }
+:where(html[data-tema="blanc"]) .urow { border-top: 1px solid var(--line); }
+:where(html[data-tema="blanc"]) .urow:first-child { border-top: 0; }
+:where(html[data-tema="blanc"]) .banner { background: #FFEB9C; color: #3a2b00; }
+:where(html[data-tema="blanc"]) .banner button { color: #FFFFFF; }
+:where(html[data-tema="blanc"]) .tabs { background: var(--card); border-top: 1px solid var(--line); }
+:where(html[data-tema="blanc"]) .tabs button { color: var(--muted); }
+:where(html[data-tema="blanc"]) .tabs svg { fill: none; stroke: currentColor; }
+:where(html[data-tema="blanc"]) .tabs button.on { color: var(--orange-d); }
+:where(html[data-tema="blanc"]) .modal { background: rgba(60, 70, 74, 0.55); }
+:where(html[data-tema="blanc"]) .sheet { background: var(--card); }
+:where(html[data-tema="blanc"]) .toast { background: #F4F6F6; color: #fff; }
+:where(html[data-tema="blanc"]) .btn:not(.sec, .red) { background-image: linear-gradient(180deg, rgba(20, 24, 26, 0.144), rgba(255,255,255,0) 52%, rgba(20, 24, 26, 0.018)); box-shadow: inset 0 1px 0 transparent, inset 0 -2px 0 rgba(20, 24, 26, 0.0196), 0 5px 0 color-mix(in srgb, var(--brand) 55%, rgba(20, 24, 26, 0.14)), 0 9px 16px rgba(20, 24, 26, 0.0392); }
+:where(html[data-tema="blanc"]) .btn:not(.sec, .red):active:not(:disabled) { box-shadow: inset 0 2px 4px rgba(20, 24, 26, 0.0308), 0 1px 0 color-mix(in srgb, var(--brand) 55%, rgba(20, 24, 26, 0.14)), 0 2px 5px rgba(20, 24, 26, 0.035); }
+:where(html[data-tema="blanc"]) .btn.sec { background-image: linear-gradient(180deg, rgba(20, 24, 26, 0.144), rgba(255,255,255,0) 52%, rgba(20, 24, 26, 0.018)); box-shadow: inset 0 1px 0 transparent, inset 0 -2px 0 rgba(20, 24, 26, 0.0196), 0 5px 0 color-mix(in srgb, var(--soft) 70%, rgba(20, 24, 26, 0.14)), 0 9px 16px rgba(20, 24, 26, 0.0392); }
+:where(html[data-tema="blanc"]) .btn.sec:active:not(:disabled) { box-shadow: inset 0 2px 4px rgba(20, 24, 26, 0.0308), 0 1px 0 color-mix(in srgb, var(--soft) 70%, rgba(20, 24, 26, 0.14)), 0 2px 5px rgba(20, 24, 26, 0.035); }
+:where(html[data-tema="blanc"]) .btn.red { background-image: linear-gradient(180deg, rgba(20, 24, 26, 0.144), rgba(255,255,255,0) 52%, rgba(20, 24, 26, 0.018)); box-shadow: inset 0 1px 0 transparent, inset 0 -2px 0 rgba(20, 24, 26, 0.0196), 0 5px 0 color-mix(in srgb, var(--bad) 62%, rgba(20, 24, 26, 0.14)), 0 9px 16px rgba(20, 24, 26, 0.0392); }
+:where(html[data-tema="blanc"]) .btn.red:active:not(:disabled) { box-shadow: inset 0 2px 4px rgba(20, 24, 26, 0.0308), 0 1px 0 color-mix(in srgb, var(--bad) 62%, rgba(20, 24, 26, 0.14)), 0 2px 5px rgba(20, 24, 26, 0.035); }
+:where(html[data-tema="blanc"]) button.chip { background-image: linear-gradient(180deg, rgba(20, 24, 26, 0.144), rgba(255,255,255,0) 52%, rgba(20, 24, 26, 0.018)); box-shadow: inset 0 1px 0 transparent, inset 0 -2px 0 rgba(20, 24, 26, 0.0196), 0 5px 0 color-mix(in srgb, var(--line) 70%, rgba(20, 24, 26, 0.14)), 0 9px 16px rgba(20, 24, 26, 0.0392); }
+:where(html[data-tema="blanc"]) button.chip:active:not(:disabled) { box-shadow: inset 0 2px 4px rgba(20, 24, 26, 0.0308), 0 1px 0 color-mix(in srgb, var(--line) 70%, rgba(20, 24, 26, 0.14)), 0 2px 5px rgba(20, 24, 26, 0.035); }
+:where(html[data-tema="blanc"]) button.chip.on { box-shadow: inset 0 3px 6px rgba(20, 24, 26, 0.042), 0 1px 0 rgba(20, 24, 26, 0.035); }
+:where(html[data-tema="blanc"]) .seg button.on { box-shadow: inset 0 2px 5px rgba(20, 24, 26, 0.0308); }
+:where(html[data-tema="blanc"]):root { --xm-crema: #14181A; --xm-taronja: #0E7C4F; }
+:where(html[data-tema="blanc"]) .xm-sub { color: var(--xm-taronja); }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [fill="#F6EFE2" i] { fill: #14181A; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [fill="#B9B2A5" i] { fill: #566063; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [fill="#41506A" i] { fill: #FFFFFF; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [fill="#31405A" i] { fill: #FFFFFF; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [fill="#27354A" i] { fill: #FFFFFF; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [fill="#1E2A3B" i] { fill: #FFFFFF; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [stroke="#F6EFE2" i] { stroke: #14181A; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [stroke="#B9B2A5" i] { stroke: #566063; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [stroke="#41506A" i] { stroke: #D3DADC; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [stroke="#31405A" i] { stroke: #D3DADC; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [stroke="#27354A" i] { stroke: #D3DADC; }
+:where(html[data-tema="blanc"]) svg:not([data-color-fix]) [stroke="#1E2A3B" i] { stroke: #D3DADC; }
+/* comú a totes les apps: paper quadriculat, tria de l'estil, rètol i avís d'actualització */
+html[data-tema="blanc"] { color-scheme: light; background: #F4F6F6; }
+html[data-tema="blanc"] body { background: linear-gradient(#E9EDEE 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, #E9EDEE 1px, transparent 1px) 0 0 / 22px 22px, #F4F6F6; }
+html[data-tema="blanc"] :is(.marca-x, .xm-x) path:first-child { fill: #14181A; }
+html[data-tema="blanc"] :is(.marca-sub, .xm-sub) { color: #C2500A; }
+html[data-tema="blanc"] .xact-fons { background: rgba(60, 70, 74, .5); }
+html[data-tema="blanc"] .xact-c { background: #FFFFFF; color: #14181A; border-color: transparent; }
+html[data-tema="blanc"] .xact-c p { color: #566063; }
+html[data-tema="blanc"] .xact-nou { background: #F0F3F3; }
+html[data-tema="blanc"] .xact-nou h3 { color: #0E7C4F; }
+html[data-tema="blanc"] .xact-nou div { color: #14181A; }
+html[data-tema="blanc"] .xact-b button { background: #F0F3F3; color: #14181A; }
+html[data-tema="blanc"] .xact-b button.p { background: #0E7C4F; color: #FFFFFF; }
+html[data-tema="blanc"] .xact-barra { background: #E4E9EA; }
+html[data-tema="blanc"] .xact-barra i { background: #0E7C4F; }
+/* selector (als dos estils) */
+.xtema { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; width: 100%; flex: 1 0 100%; grid-column: 1 / -1; box-sizing: border-box; }
+.xtema .xtema-t { flex: 1 0 100%; font-size: .92em; font-weight: 600; opacity: .85; text-align: left; }
+.xtema button { flex: 1 1 120px; display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0; padding: 7px 10px; border-radius: 12px; border: 2px solid #41506A; background: #27354A; color: #F6EFE2; font: inherit; font-size: 15px; font-weight: 600; text-align: left; box-shadow: none; cursor: pointer; }
+.xtema button[aria-pressed="true"] { border-color: #FFA82E; }
+.xtema .xtema-m { flex: none; display: block; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(128, 140, 150, .5); }
+.xtema .xtema-m-blau { background: linear-gradient(135deg, #1E2A3B 60%, #FFA82E 60%); }
+.xtema .xtema-m-blanc { background: linear-gradient(135deg, #FFFFFF 60%, #0E7C4F 60%); }
+html[data-tema="blanc"] .xtema button { background: #FFFFFF; color: #14181A; border-color: #C2CACD; box-shadow: none; }
+html[data-tema="blanc"] .xtema button[aria-pressed="true"] { border-color: #0E7C4F; background: #E2F2EA; }
+
+/* retocs */
+html[data-tema="blanc"] :is(.preview, .verd, .tag, .cls b) { color: #222; }
+html[data-tema="blanc"] .banner button { color: #3a2b00; }
+html[data-tema="blanc"] .toast { background: #14181A; color: #FFFFFF; }

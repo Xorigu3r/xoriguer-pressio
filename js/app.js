@@ -1,6 +1,6 @@
 /* XoriguerPressió · app web (PWA). Dades 100 % al telèfon (localStorage). */
 (() => {
-const APP_VERSIO = "1.0.1";
+const APP_VERSIO = "1.0.2";
 const CREDIT = "Creat per Xavier Musté";
 const KEY = "xp.dades.v1", KEY_BAK = "xp.dades.v1.bak", KEY_COPIA = "xp.copia.", KEY_EXPORT = "xp.ultimaExportacio";
 const KEY_IDIOMA = "xp.idioma";            // preferència d'idioma: fora de les dades, el .json no canvia
